@@ -23,9 +23,12 @@ art = r"""
 
 # Script de signature pour le terminal (un peu moche mais bon, c'est pour le fun)
 # Conseiller de ne pas utiliser
-def signature():
-    # kbd.send(Keycode.CONTROL, Keycode.ALT, Keycode.T)
+
+def ouvreTerminal():
+    kbd.send(Keycode.CONTROL, Keycode.ALT, Keycode.T)
     time.sleep(0.8)
+
+def signature():
     layout.write("stty -echo; clear\n")   # coupe l'echo + nettoie l'ecran
     time.sleep(0.2)
     layout.write("cat << 'EOF'\n")
@@ -34,7 +37,8 @@ def signature():
     layout.write("stty echo\n")
 
 
-
+def shutdown(): 
+    layout.write("systemctl poweroff\n")
 
 #####
 ## A ne jamais commenter sinon le script ne fonctionne pas
@@ -49,23 +53,12 @@ time.sleep(0.8)
 ##Script 0 : Test de signature 
 #####
 
+#ouvreTerminal()
 #signature()
 
 #####
 ## SCRIPT 1 : LE SHUTDOWN (attention à reflasher la clé après l'utilisation de ce script => voir github)
 ##### ( met le sous une fonction)
 
-# kbd.send(Keycode.CONTROL, Keycode.ALT, Keycode.T)
-# time.sleep(0.8)
-# layout.write("systemctl poweroff\n")
-
-
-
-
-
-
-
-
-
-
-
+#ouvreTerminal()
+# shutdown()
